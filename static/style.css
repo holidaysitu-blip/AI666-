@@ -1,0 +1,14 @@
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b1020;color:#e7ecff}
+.container{max-width:980px;margin:0 auto;padding:24px}
+.hero{padding:24px;background:#121a35;border-radius:16px;margin-bottom:16px}
+.badge{display:inline-block;background:#263b80;padding:4px 10px;border-radius:999px;font-size:12px}
+.subtitle{color:#b6c0e8}
+.price-card{background:#1e2b5e;padding:14px;border-radius:12px;width:220px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.card,.form-card{background:#121a35;border-radius:16px;padding:16px}
+ul,ol{padding-left:20px}li{margin-bottom:8px}
+form{display:grid;gap:10px}label{display:grid;gap:6px;font-size:14px}
+input,select,textarea,button{padding:10px;border-radius:10px;border:1px solid #334273;background:#091128;color:#e7ecff}
+button{background:#4d7cff;border:none;font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #2d3d75;padding:8px;text-align:left}
+@media (max-width: 800px){.grid{grid-template-columns:1fr}}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>后台管理</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="form-card">
+      <h2>报名后台</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>姓名</th><th>手机号</th><th>微信</th><th>经验</th><th>目标</th><th>支付</th><th>流水</th><th>金额</th><th>时间</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{ rows_html }}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
