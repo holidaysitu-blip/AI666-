@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 666 · Gemini 入门实战营</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <p class="badge">AI 666 实战课</p>
+      <h1>科学上网 + Google 账号 + Gemini 首次上手</h1>
+      <p class="subtitle">从环境准备到首次跑通工作流，3 天上手，适合想低门槛尝试 AI 的行动派。</p>
+      <div class="price-card">
+        <p>限时体验价</p>
+        <h2>¥{{ price }} / 位</h2>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3>你将获得</h3>
+        <ul>
+          <li>完整开通路径：准备环境、账号创建、基本安全设置</li>
+          <li>Gemini 常用场景模板：写作、信息整理、业务调研</li>
+          <li>对比常见国产工具差异：避免信息噪音与无效焦虑</li>
+          <li>课后答疑群 + 实操作业点评</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>课程安排</h3>
+        <ol>
+          <li>Day 1：环境配置与账号准备</li>
+          <li>Day 2：Gemini 基础能力与提示词框架</li>
+          <li>Day 3：实战案例演练与个人 SOP 输出</li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="form-card">
+      <h3>立即报名</h3>
+      <form id="enroll-form">
+        <label>姓名<input name="name" required /></label>
+        <label>手机号<input name="phone" required /></label>
+        <label>微信号<input name="wechat" /></label>
+        <label>AI 经验
+          <select name="experience_level">
+            <option value="">请选择</option>
+            <option>零基础</option>
+            <option>会一点但不系统</option>
+            <option>已经在使用，想提升效率</option>
+          </select>
+        </label>
+        <label>学习目标<textarea name="learning_goal" rows="3"></textarea></label>
+        <button type="submit">提交并前往支付</button>
+      </form>
+      <p id="form-msg"></p>
+    </section>
+  </main>
+
+<script>
+const form = document.getElementById('enroll-form');
+const formMsg = document.getElementById('form-msg');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  formMsg.textContent = '提交中...';
+  const data = Object.fromEntries(new FormData(form).entries());
+  const resp = await fetch('/api/enroll', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  const result = await resp.json();
+  if (!resp.ok) {
+    formMsg.textContent = result.error || '提交失败，请稍后再试';
+    return;
+  }
+  formMsg.textContent = '报名成功，正在跳转支付...';
+  window.location.href = result.payment_url;
+});
+</script>
+</body>
+</html>
